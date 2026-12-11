@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Plan Semanal de Gimnasio · Lunes a Viernes</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg-elev: #121821;
+      --bg-card: #161e2a;
+      --bg-input: #0e141c;
+      --border: #253142;
+      --border-strong: #34445c;
+      --text: #f3f5f8;
+      --text-muted: #9aa7b8;
+      --text-soft: #738296;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --ok: #10b981;
+      --ok-hover: #34d399;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f5f8;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #f6f8fa;
+      --border: #dce2ea;
+      --border-strong: #c2ccd8;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --text-soft: #6b7280;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --ok: #059669;
+      --ok-hover: #047857;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.10);
+      --shadow: 0 8px 22px rgba(17, 24, 39, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 112px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(16, 185, 129, 0.06) 55%, transparent 100%), var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 4vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-top: 4px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .icon-btn:hover { border-color: var(--border-strong); }
+    .icon-btn:active { transform: scale(0.97); }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip strong { color: var(--text); }
+
+    /* Sticky Tabs */
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 20, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    html[data-theme="light"] .tabs-wrap {
+      background: rgba(243, 245, 248, 0.9);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      position: relative;
+      flex: 1 0 auto;
+      min-width: 74px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 12px;
+      padding: 8px 11px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tab-btn .t-day {
+      display: block;
+      font-size: 0.89rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .tab-btn .t-sub {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111827;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+    }
+    .tab-btn.active .t-day,
+    .tab-btn.active .t-sub { color: #111827; }
+
+    .tab-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      display: none;
+    }
+    .tab-btn.done .tab-dot { display: block; }
+    .tab-btn.active.done .tab-dot {
+      background: #064e3b;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.45);
+    }
+
+    /* Day Summary Banner */
+    .day-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin: 18px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .day-banner-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .banner-actions {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .day-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .day-title span { color: var(--accent); }
+
+    .day-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .day-note {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .progress-label strong { color: var(--ok); }
+    .progress-track {
+      height: 9px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .save-day-btn {
+      background: var(--ok-soft);
+      border: 1px solid var(--ok);
+      color: var(--ok);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, transform 0.1s;
+    }
+    .save-day-btn:hover,
+    .save-day-btn.ready {
+      background: var(--ok);
+      color: #052e16;
+    }
+    html[data-theme="light"] .save-day-btn:hover,
+    html[data-theme="light"] .save-day-btn.ready {
+      color: #ffffff;
+    }
+    .save-day-btn:active { transform: scale(0.97); }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+    /* Exercise Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 780px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+    .card.completed {
+      border-color: var(--ok);
+    }
+
+    /* Media Thumbnail */
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0a0f16;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease, opacity 0.2s ease;
+    }
+    .thumb-wrap:hover img { transform: scale(1.03); }
+    .thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.72) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .play-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .thumb-wrap:hover .play-circle { transform: scale(1.08); background: #dc2626; }
+    .play-circle svg { width: 24px; height: 24px; fill: #fff; margin-left: 3px; }
+
+    .badge-num {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      background: rgba(11, 15, 20, 0.84);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .card.completed .badge-num {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #052e16;
+    }
+    .badge-len {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      background: rgba(11, 15, 20, 0.84);
+      color: #fff;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge-channel {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .thumb-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #16202e, #0d131c);
+      color: #9aa7b8;
+      font-size: 0.82rem;
+      padding: 16px;
+      text-align: center;
+    }
+    .thumb-wrap.offline img { display: none; }
+    .thumb-wrap.offline .thumb-fallback { display: flex; }
+
+    /* Card Content */
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .muscle-pill {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .role-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .ex-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .stat-k {
+      display: block;
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+    .stat-v {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-v.pos { color: var(--ok); }
+    .stat-v.neg { color: var(--danger); }
+
+    .cue-line {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      background: var(--bg-input);
+      border-left: 3px solid var(--border-strong);
+      padding: 8px 11px;
+      border-radius: 0 8px 8px 0;
+    }
+    .cue-line strong { color: var(--text); }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      flex: 1;
+      min-width: 120px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #111827;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-outline {
+      flex: 1;
+      min-width: 120px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Collapsible Technique */
+    details.tech-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-input);
+      overflow: hidden;
+    }
+    details.tech-box summary {
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+    }
+    details.tech-box summary::-webkit-details-marker { display: none; }
+    details.tech-box summary::after {
+      content: "▾";
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      transition: transform 0.18s ease;
+    }
+    details.tech-box[open] summary::after { transform: rotate(180deg); }
+
+    .tech-content {
+      padding: 2px 14px 13px;
+      border-top: 1px solid var(--border);
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+    .tech-content ol {
+      margin: 10px 0 10px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .safety-box {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--ok-soft);
+      color: var(--text);
+      font-size: 0.83rem;
+    }
+    .safety-box strong { color: var(--ok); }
+
+    /* Interactive Set Tracker */
+    .tracker {
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .tracker-head {
+      display: grid;
+      grid-template-columns: 54px 1fr 1fr 48px;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      padding: 0 4px 6px;
+      text-align: center;
+    }
+    .tracker-row {
+      display: grid;
+      grid-template-columns: 54px 1fr 1fr 48px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 7px;
+      padding: 4px;
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+    .tracker-row.is-done {
+      background: var(--ok-soft);
+    }
+    .set-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .tracker-row.is-done .set-label { color: var(--ok); }
+
+    .set-input {
+      width: 100%;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .set-input::placeholder {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+    .set-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .check-btn {
+      width: 44px;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+    }
+    .check-btn:hover { border-color: var(--ok); color: var(--ok); }
+    .tracker-row.is-done .check-btn {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #052e16;
+    }
+
+    /* History View */
+    .hist-wrap {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hist-header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hist-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--accent);
+      color: #111827;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .f-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .f-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .f-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.hist-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    details.hist-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.hist-card summary::-webkit-details-marker { display: none; }
+
+    .hs-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .hs-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .hs-title span { color: var(--accent); }
+    .hs-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: capitalize;
+    }
+
+    .hs-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .hs-badge {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .hs-vol {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: none;
+    }
+    @media (min-width: 560px) {
+      .hs-vol { display: inline; }
+    }
+    .hs-chev {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      transition: transform 0.18s ease;
+    }
+    details.hist-card[open] .hs-chev { transform: rotate(180deg); }
+
+    .hist-body {
+      border-top: 1px solid var(--border);
+      padding: 12px 18px 14px;
+      background: var(--bg-input);
+    }
+
+    .hist-ex-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .hist-ex-row:last-of-type { border-bottom: none; }
+    .hist-ex-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .hist-sets-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .set-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .set-chip strong { color: var(--text); }
+
+    .hist-foot {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+    .del-link {
+      background: transparent;
+      border: none;
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .del-link:hover { color: var(--danger); background: var(--danger-soft); }
+
+    /* Exercise Progress View */
+    .ex-select-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ex-select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ex-select:focus { outline: none; border-color: var(--accent); }
+
+    .chart-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 12px 6px;
+    }
+    .chart-caption {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .chart-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 14px 8px;
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 36px 22px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+    .empty-state strong { color: var(--text); }
+    .empty-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      background: var(--bg-elev);
+      border: 1px solid var(--ok);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+      max-width: calc(100% - 28px);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+    .toast-btn {
+      background: var(--ok);
+      color: #052e16;
+      border: none;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    html[data-theme="light"] .toast-btn { color: #ffffff; }
+
+    /* Guide View */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    @media (min-width: 760px) {
+      .guide-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .guide-card.full { grid-column: 1 / -1; }
+    .guide-card h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+    .guide-card ul, .guide-card ol {
+      margin-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .guide-card li strong { color: var(--text); }
+
+    .week-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .week-table th, .week-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .week-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+    }
+    .week-table tr.clickable { cursor: pointer; }
+    .week-table tr.clickable:hover td { background: var(--accent-soft); }
+
+    .rir-scale {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .rir-item {
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .rir-item strong { display: block; font-size: 0.98rem; color: var(--text); margin-bottom: 2px; }
+    .rir-item.ideal {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: var(--text);
+    }
+    .rir-item.ideal strong { color: var(--ok); }
+
+    /* Floating Rest Timer Dock */
+    .timer-dock {
+      position: fixed;
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(680px, calc(100% - 20px));
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      z-index: 60;
+      overflow: hidden;
+    }
+    .timer-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s linear;
+    }
+    .timer-dock.finished {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 3px var(--ok-soft), 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+    .timer-dock.finished .timer-bar { background: var(--ok); width: 100% !important; }
+
+    .timer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .timer-readout {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+    .timer-digits {
+      font-size: 1.45rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      min-width: 66px;
+    }
+    .timer-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .t-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .t-pill:hover { border-color: var(--accent); }
+    .t-pill.active { background: var(--accent); border-color: var(--accent); color: #111827; }
+    .t-pill.auto-on { border-color: var(--ok); color: var(--ok); }
+
+    /* Video Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: min(780px, 100%);
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .modal-title { font-size: 1rem; font-weight: 800; }
+    .modal-close {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .modal-video iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .modal-foot {
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Print View */
+    .print-only { display: none; }
+    @media print {
+      body { background: #fff !important; color: #111 !important; padding: 0 !important; }
+      .tabs-wrap, .timer-dock, .hero-actions, .banner-actions, .modal-backdrop, .toast, #app-screen { display: none !important; }
+      .hero { background: #fff !important; border-bottom: 2px solid #111 !important; padding: 10px 0 12px !important; }
+      .chip { background: #f3f4f6 !important; color: #111 !important; border-color: #d1d5db !important; }
+      .print-only { display: block !important; }
+      .p-day { page-break-inside: avoid; margin: 16px 0 22px; }
+      .p-day h2 { font-size: 1.15rem; border-bottom: 2px solid #d97706; padding-bottom: 4px; margin-bottom: 8px; }
+      .p-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+      .p-table th, .p-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+      .p-table th { background: #f1f5f9; font-weight: 800; }
+      .p-url { font-size: 0.68rem; color: #1d4ed8; word-break: break-all; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <div class="brand-eyebrow">Guía Interactiva · Readaptación Segura</div>
+          <h1>Plan Semanal de Gimnasio</h1>
+          <p class="hero-sub">Fuerza e hipertrofia · Lunes a Viernes · Videos paso a paso y registro de pesos</p>
+        </div>
+        <div class="hero-actions">
+          <button class="icon-btn" id="themeBtn" type="button" title="Cambiar tema">Tema claro</button>
+          <button class="icon-btn" id="printBtn" type="button" title="Imprimir o guardar en PDF">Imprimir / PDF</button>
+        </div>
+      </div>
+      <div class="hero-chips">
+        <span class="chip"><strong>5 días</strong> (Lun–Vie)</span>
+        <span class="chip"><strong>~60 min</strong> por sesión</span>
+        <span class="chip"><strong>3 × 8–12</strong> reps</span>
+        <span class="chip"><strong>RIR 3</strong> inicial</span>
+        <span class="chip"><strong>1–2 min</strong> descanso</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap" aria-label="Días de entrenamiento">
+    <div class="container">
+      <div class="tabs" id="tabsBar"></div>
+    </div>
+  </nav>
+
+  <main class="container" id="app-screen"></main>
+  <section class="container print-only" id="print-sheet"></section>
+
+  <!-- Subtle Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button class="toast-btn" id="toastAction" type="button" style="display:none;">Ver</button>
+  </div>
+
+  <!-- Floating Rest Timer -->
+  <aside class="timer-dock" id="timerDock" aria-label="Temporizador de descanso">
+    <div class="timer-bar" id="timerBar"></div>
+    <div class="timer-inner">
+      <div class="timer-readout">
+        <span class="timer-digits" id="timerDigits">01:30</span>
+        <span class="timer-tag" id="timerStatus">Descanso</span>
+      </div>
+      <div class="timer-controls">
+        <button class="t-pill preset-btn" data-sec="60" type="button">1:00</button>
+        <button class="t-pill preset-btn active" data-sec="90" type="button">1:30</button>
+        <button class="t-pill preset-btn" data-sec="120" type="button">2:00</button>
+        <button class="t-pill" id="timerToggle" type="button">Iniciar</button>
+        <button class="t-pill" id="timerReset" type="button">↺</button>
+        <button class="t-pill auto-on" id="autoTimerBtn" type="button" title="Inicia el descanso automáticamente al marcar una serie">Auto</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Video Modal -->
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Ejercicio</div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-video" id="modalVideo"></div>
+      <div class="modal-foot">
+        <span>¿No reproduce desde archivo local? Ábrelo directo en la app de YouTube.</span>
+        <a class="btn-primary" id="modalExtLink" href="#" target="_blank" rel="noopener noreferrer" style="flex:0 0 auto;">Abrir en YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ROUTINE = {"meta": {"title": "Plan Semanal de Gimnasio", "subtitle": "Fuerza e hipertrofia · Readaptación segura · Lunes a Viernes", "duration": "~60 min/día", "rest": "1 a 2 min", "rir": "RIR 3", "reps": "8–12 reps"}, "days": [{"id": "lunes", "short": "Lun", "shortSub": "Torso", "name": "Lunes", "focus": "Pecho y Espalda", "estimated": "~45–55 min", "note": "Arrancamos con peck deck para activar bien el pectoral antes de pasar al press de banca. Controla cada bajada sin rebotar.", "exercises": [{"id": "lun_peck", "name": "Peck deck (Aperturas en máquina)", "muscle": "Pecho", "tag": "Activación inicial", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 90, "videoId": "GTZ0aQ7GMZo", "videoTitle": "APERTURAS en máquina para PECTORAL [Contractora de PECHO]", "channel": "Javi NewBody", "videoLen": "0:27", "cue": "Lleva los codos hacia adentro como si abrazaras un árbol, sin encoger los hombros.", "steps": ["Ajusta el asiento para que los agarres y tus codos queden alineados con la altura media del pecho.", "Apoya bien la espalda y saca ligeramente el pecho manteniendo los hombros abajo y atrás.", "Cierra los brazos al frente de forma controlada hasta juntar las manos y aprieta el pectoral 1 segundo.", "Regresa despacio sintiendo un estiramiento cómodo, sin dejar que los brazos se vayan demasiado atrás."], "safety": "Evita adelantar los hombros al cerrar; el movimiento debe sentirse en el pecho, no en la parte frontal del hombro."}, {"id": "lun_banca", "name": "Press de banca", "muscle": "Pecho", "tag": "Básico principal", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 120, "videoId": "TAH8RxOS0VI", "videoTitle": "Cómo hacer PRESS DE BANCA perfecto", "channel": "BlueGym Animation", "videoLen": "3:10", "cue": "Baja la barra con control en diagonal suave hacia la parte media-baja del pecho (codos a ~45°).", "steps": ["Acuéstate con los ojos justo debajo de la barra, pies firmes en el suelo y espalda alta apoyada.", "Toma la barra un poco más ancho que tus hombros y desmóntala con los brazos firmes.", "Baja en 2–3 segundos manteniendo los codos ligeramente metidos (forma de flecha, no en T abierta).", "Toca suavemente el pecho sin rebotar y empuja arriba hasta extender sin golpear los codos."], "safety": "Como ya vienes preactivado del peck deck, empieza con 1–2 series de aproximación livianas y elige un peso que te deje 3 repeticiones en recámara."}, {"id": "lun_jalon", "name": "Jalón al pecho en polea", "muscle": "Espalda", "tag": "Tirón vertical", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 90, "videoId": "TcYwpzaRS1I", "videoTitle": "Cómo hacer Jalón de Pecho PERFECTO", "channel": "BlueGym Animation", "videoLen": "0:50", "cue": "Piensa en bajar los codos hacia las costillas, no en jalar solo con las manos.", "steps": ["Ajusta el rodillo sobre los muslos para quedar bien anclado al asiento.", "Toma la barra ligeramente más abierta que el ancho de hombros y siéntate erguido con una leve inclinación atrás.", "Inicia bajando los hombros (lejos de las orejas) y lleva la barra hacia la parte superior del pecho.", "Acompaña la subida de forma controlada hasta estirar bien los brazos arriba."], "safety": "Evita balancear la espalda hacia atrás para mover más peso; si necesitas impulso, baja una placa."}, {"id": "lun_remot", "name": "Remo en T", "muscle": "Espalda", "tag": "Tirón horizontal", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 105, "videoId": "KgEZTNLBMMQ", "videoTitle": "Tutorial Remo Inclinado En Barra T / Rutina Espalda", "channel": "DrVíctorLópez", "videoLen": "1:11", "cue": "Espalda recta y firme; lleva los codos atrás juntando suavemente las escápulas.", "steps": ["Si el gimnasio tiene remo en T con apoyo de pecho, úsalo para proteger mejor la espalda baja.", "Mantén la columna neutra, el abdomen firme y los pies bien plantados.", "Tira del agarre hacia el torso llevando los codos atrás y sostén medio segundo la contracción.", "Extiende los brazos de regreso de manera controlada sin encorvar la zona lumbar."], "safety": "Prioriza la estabilidad del tronco; no des tirones con la espalda baja al iniciar cada repetición."}]}, {"id": "martes", "short": "Mar", "shortSub": "Cuád.", "name": "Martes", "focus": "Cuádriceps y Gemelos", "estimated": "~50–60 min", "note": "Iniciamos con extensión para lubricar rodillas y activar el cuádriceps antes de pasar a la hack y la prensa.", "exercises": [{"id": "mar_ext", "name": "Extensión de cuádriceps en máquina", "muscle": "Cuádriceps", "tag": "Activación inicial", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 75, "videoId": "N-euKPQgO84", "videoTitle": "Cómo hacer EXTENSIONES de CUÁDRICEPS", "channel": "BlueGym Animation", "videoLen": "1:37", "cue": "Alinea la rodilla con el eje de la máquina y controla tanto la subida como la bajada.", "steps": ["Regula el respaldo para que tus rodillas coincidan con el punto de giro de la máquina.", "Ubica el rodillo justo por encima de los tobillos (zona baja de la tibia).", "Sujeta las asas laterales para no levantar la cadera y extiende las piernas con fluidez.", "Sostén 1 segundo arriba apretando el muslo y baja despacio en 2–3 segundos."], "safety": "Evita patear el peso de golpe o bloquear agresivamente la rodilla en la parte más alta."}, {"id": "mar_hack", "name": "Sentadilla hack", "muscle": "Cuádriceps", "tag": "Básico principal", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 120, "videoId": "itmlCUc0P3k", "videoTitle": "CÓMO HACER UNA SENTADILLA HACK - GO fit", "channel": "GOfit", "videoLen": "0:40", "cue": "Espalda baja y glúteos siempre pegados al respaldo; baja hasta una profundidad cómoda.", "steps": ["Apoya hombros, espalda y cadera firmemente contra el acolchado y coloca los pies al ancho de hombros.", "Libera los seguros, inhala firme y flexiona las rodillas manteniendo toda la planta del pie apoyada.", "Baja de forma controlada hasta donde tus talones sigan firmes y no se levante el glúteo.", "Empuja con todo el pie para subir sin bloquear del todo las rodillas."], "safety": "Usa una posición de pies donde tus rodillas sigan la misma línea de las puntas de los pies."}, {"id": "mar_prensa", "name": "Prensa de piernas", "muscle": "Cuádriceps", "tag": "Empuje guiado", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 105, "videoId": "xvCynwyNoP4", "videoTitle": "CÓMO USAR LA PRENSA INCLINADA PARA CRECER TUS PIERNAS", "channel": "Andres Vazquez PT", "videoLen": "3:34", "cue": "Nunca bloquees las rodillas al estirar arriba ni despegues la espalda baja al bajar.", "steps": ["Siéntate pegando bien la cadera y la zona lumbar al respaldo; agárrate fuerte de las manijas.", "Coloca los pies a una altura media-baja de la plataforma, al ancho de hombros.", "Baja la plataforma despacio hasta formar aproximadamente 90° (o antes si sientes que se curva la lumbar).", "Empuja de regreso dejando una ligera flexión de rodilla al final del recorrido."], "safety": "Coloca siempre los topes de seguridad de la máquina antes de empezar."}, {"id": "mar_gemsent", "name": "Gemelo sentado en máquina", "muscle": "Gemelos", "tag": "Enfoque sóleo", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 60, "videoId": "rfkYC-mbQus", "videoTitle": "Cómo Hacer Gemelos Sentado en Máquina | Técnica Correcta", "channel": "Vitar Club", "videoLen": "1:03", "cue": "Haz una pausa de 1 segundo abajo estirando bien; cero rebotes.", "steps": ["Apoya la punta de los pies (metatarsos) en la base dejando los talones libres.", "Ajusta el soporte firme sobre la parte baja de los muslos (no directo sobre la rótula).", "Baja los talones lentamente hasta sentir un estiramiento completo en la pantorrilla y pausa 1 segundo.", "Sube todo lo que puedas contrayendo arriba antes de volver a bajar."], "safety": "Puedes subir el rango a 10–15 reps si con menos peso lo sientes más cómodo y controlado."}, {"id": "mar_gempren", "name": "Gemelo en prensa", "muscle": "Gemelos", "tag": "Enfoque gastrocnemio", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 60, "videoId": "EptZC_AY6fE", "videoTitle": "Gemelo En Prensa con TIPS CLAVES - Extensiones de GEMELOS", "channel": "Zonapablo", "videoLen": "1:46", "cue": "Mantén las rodillas casi extendidas (con microflexión) y mueve solo el tobillo.", "steps": ["Apoya únicamente la parte delantera de ambos pies en el borde inferior de la plataforma.", "Deja las rodillas casi rectas, pero sin hiperextenderlas ni trabarlas.", "Deja que la punta de los pies venga hacia ti suavemente para estirar el gemelo y pausa 1 segundo.", "Empuja con las puntas llevando los talones lo más lejos posible de forma controlada."], "safety": "Asegúrate de que las suelas tengan buen agarre en la plataforma y deja el seguro puesto si la prensa lo permite."}]}, {"id": "miercoles", "short": "Mié", "shortSub": "Brazo", "name": "Miércoles", "focus": "Hombro, Tríceps y Bíceps", "estimated": "~55–60 min", "note": "Son 6 ejercicios (18 series): mantén los descansos más cerca de 1 min–1:30 min para terminar dentro de la hora sin afán.", "exercises": [{"id": "mie_militar", "name": "Press militar", "muscle": "Hombro", "tag": "Empuje vertical", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 90, "videoId": "PWtkHROaH3Y", "videoTitle": "Como realizar los press militar de hombro", "channel": "Maru lekhal", "videoLen": "0:37", "cue": "Lleva los codos ligeramente hacia adelante (~30°), no completamente abiertos a los lados.", "steps": ["Puedes hacerlo sentado con respaldo ligeramente inclinado (un punto atrás de 90°) para mayor estabilidad.", "Sostén las mancuernas o la barra a la altura de los hombros/mentón con muñecas neutras.", "Empuja hacia arriba de manera controlada sin arquear exageradamente la espalda baja.", "Baja despacio hasta que las manos vuelvan cerca de la altura de las orejas/hombros."], "safety": "Aprieta suavemente el abdomen durante todo el empuje para evitar sobrecargar la zona lumbar."}, {"id": "mie_lat", "name": "Elevaciones laterales con mancuernas", "muscle": "Hombro", "tag": "Deltoides lateral", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 60, "videoId": "hgLpdwMtEEs", "videoTitle": "CÓMO HACER ELEVACIONES LATERALES en 1 minuto", "channel": "Jesús López Trainer", "videoLen": "1:09", "cue": "Piensa en alejar las mancuernas hacia las paredes laterales, no solo en subirlas.", "steps": ["Párate firme con las mancuernas a los costados y los codos ligeramente flexionados.", "Eleva los brazos un poco adelantados respecto a tu cuerpo (plano escapular, no pegados atrás).", "Sube hasta la altura de los hombros sin encoger el cuello ni usar balanceo.", "Desciende controlando la bajada en 2 segundos."], "safety": "Usa mancuernas ligeras o moderadas: este ejercicio premia el control y castiga el exceso de peso."}, {"id": "mie_tribarra", "name": "Extensión de tríceps con barra", "muscle": "Tríceps", "tag": "Polea alta", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 75, "videoId": "S1mPrwz8JWI", "videoTitle": "Extensión de tríceps con barra", "channel": "Martinhm", "videoLen": "0:13", "cue": "Deja los codos fijos a los costados; solo se mueven los antebrazos.", "steps": ["Colócate frente a la polea alta, sujeta la barra recta o en V con palmas hacia abajo.", "Lleva los hombros atrás y pega suavemente los codos cerca de tus costillas.", "Empuja la barra hacia abajo hasta extender completamente los codos y aprieta el tríceps.", "Sube con control hasta que los antebrazos superen apenas los 90° sin despegar los codos."], "safety": "No cargues tu peso corporal encima de la barra; mantén el torso estable."}, {"id": "mie_tritrasnuca", "name": "Extensión tras nuca en polea baja", "muscle": "Tríceps", "tag": "Cuidar codos · RIR 3–4", "sets": 3, "reps": "8–12", "rir": "3–4", "rest": "1–2 min", "defaultRestSec": 75, "videoId": "P40-DvgM9qI", "videoTitle": "Tríceps Tras nuca en Polea Baja - Extensión sobre la cabeza", "channel": "Zonapablo", "videoLen": "1:58", "cue": "Arranca suave y prioriza el estiramiento cómodo sin abrir bruscamente los codos.", "steps": ["Da la espalda a la polea baja, adelanta un pie para equilibrarte y lleva la cuerda/agarre detrás de la cabeza.", "Inclina ligeramente el torso hacia adelante manteniendo la espalda neutra.", "Extiende los brazos hacia arriba y ligeramente al frente manteniendo los codos apuntando arriba.", "Regresa despacio detrás de la cabeza hasta donde sientas buen estiramiento sin molestia articular."], "safety": "Como estira mucho el tríceps, las primeras semanas trabájalo con RIR 3–4 y peso conservador para adaptar el tendón del codo."}, {"id": "mie_curlmanc", "name": "Curl de bíceps con mancuernas", "muscle": "Bíceps", "tag": "Básico de bíceps", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 75, "videoId": "LQcQNJiVY24", "videoTitle": "Cómo hacer Curl de Bíceps correctamente", "channel": "Samuel Delgado", "videoLen": "0:13", "cue": "Codos pegados al costado, muñecas firmes y cero balanceo de espalda.", "steps": ["De pie o sentado, sostén las mancuernas a los lados con las palmas mirando hacia adelante (o girándolas al subir).", "Mantén los hombros relajados abajo y los codos cerca del tronco.", "Flexiona los codos subiendo el peso de forma controlada hasta contraer bien el bíceps.", "Baja lentamente hasta estirar casi por completo el brazo antes de la siguiente repetición."], "safety": "Evita doblar las muñecas hacia adentro o tirar de los hombros hacia las orejas."}, {"id": "mie_predicador", "name": "Curl en predicador", "muscle": "Bíceps", "tag": "Aislamiento estricto", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 75, "videoId": "lXbs6as_TvA", "videoTitle": "CÓMO HACER CURL PREDICADOR CORRECTAMENTE", "channel": "MTOR trainer", "videoLen": "4:14", "cue": "No dejes caer el peso en la parte más baja; frena el descenso con control.", "steps": ["Ajusta el asiento para que las axilas descansen cómodas en el borde superior del acolchado.", "Apoya toda la parte trasera de los brazos (tríceps) de forma firme sobre el banco.", "Sube la barra Z o máquina de forma fluida sin despegar los codos del apoyo.", "Baja en 2–3 segundos frenando justo antes de hiperextender bruscamente el codo."], "safety": "El punto más exigente para el tendón del bíceps está abajo: usa un peso que puedas frenar en todo momento."}]}, {"id": "jueves", "short": "Jue", "shortSub": "Femoral", "name": "Jueves", "focus": "Femoral y Glúteo", "estimated": "~45–55 min", "note": "En el peso muerto rumano prioriza la técnica y espalda neutra para llegar fresco al viernes de pecho y espalda.", "exercises": [{"id": "jue_femsent", "name": "Curl femoral sentado", "muscle": "Femoral", "tag": "Estiramiento femoral", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 75, "videoId": "CBCPBnMzsMI", "videoTitle": "Curl Femoral Sentado en Máquina | Técnica Correcta", "channel": "Vitar Club", "videoLen": "0:46", "cue": "Fija bien la almohadilla sobre los muslos y lleva los talones hacia atrás con control.", "steps": ["Alinea tus rodillas con el eje de giro de la máquina y coloca el rodillo inferior justo sobre los talones.", "Baja el soporte superior hasta sujetar firmemente los muslos contra el asiento.", "Flexiona las rodillas jalando los talones hacia atrás/abajo y aprieta el femoral 1 segundo.", "Regresa despacio sin dejar que las placas choquen de golpe."], "safety": "Mantén la espalda pegada al respaldo durante toda la serie; no levantes la cadera."}, {"id": "jue_femacost", "name": "Curl femoral acostado", "muscle": "Femoral", "tag": "Aislamiento femoral", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 75, "videoId": "6JQflLWhKfg", "videoTitle": "Técnica curl femoral acostado", "channel": "Karen Zárate", "videoLen": "0:40", "cue": "Mantén la pelvis pegada al banco al subir los talones; si se despega, baja el peso.", "steps": ["Ajusta el rodillo para que quede justo por encima de los tobillos y acuéstate con las rodillas en el borde del banco.", "Sujeta las asas y presiona suavemente la cadera contra el tapizado.", "Lleva los talones hacia los glúteos en un movimiento continuo sin dar tirones.", "Extiende de regreso en 2–3 segundos manteniendo tensión constante."], "safety": "Evita arquear la zona lumbar al final de la flexión."}, {"id": "jue_pmr", "name": "Peso muerto rumano", "muscle": "Femoral", "tag": "Bisagra de cadera", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 120, "videoId": "8qNrTuZ0rXM", "videoTitle": "PESO MUERTO RUMANO RDL | HAZLO CORRECTAMENTE", "channel": "ATHLEAN-X Español", "videoLen": "0:45", "cue": "Imagina que cierras una puerta detrás de ti empujando la cadera hacia atrás.", "steps": ["Con mancuernas o barra pegadas a los muslos, pies al ancho de caderas y rodillas semiflexionadas fijas.", "Saca el pecho, activa el abdomen y lleva la cadera hacia atrás mientras el peso roza tus piernas.", "Baja solo hasta donde sientas un buen estiramiento en los femorales (suele ser debajo de la rodilla/media tibia).", "Vuelve a subir empujando la cadera hacia adelante sin exagerar el arco lumbar arriba."], "safety": "No bajes hasta el suelo si tu espalda se redondea; la clave es mover la cadera atrás y mantener la columna neutra."}, {"id": "jue_hip", "name": "Hip thrust", "muscle": "Glúteo", "tag": "Empuje de cadera", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 105, "videoId": "NjnHOVJA690", "videoTitle": "Cómo hacer Hip thrust correctamente", "channel": "BlueGym Animation", "videoLen": "1:09", "cue": "Mira al frente (mentón ligeramente abajo) y sube apretando el glúteo hasta quedar paralelo al suelo.", "steps": ["Apoya la parte baja de los omóplatos en el banco o usa la máquina de hip thrust con almohadilla cómoda.", "Coloca los pies de modo que al subir las espinillas queden verticales (rodillas a ~90°).", "Empuja con los talones elevando la cadera hasta alinear hombros, pelvis y rodillas; sostén 1 segundo apretando glúteos.", "Baja de forma controlada manteniendo la mirada siempre hacia adelante (no hacia el techo)."], "safety": "No tires la cabeza hacia atrás ni hiperextiendas la lumbar al llegar arriba."}]}, {"id": "viernes", "short": "Vie", "shortSub": "Torso", "name": "Viernes", "focus": "Pecho y Espalda (Repetición)", "estimated": "~45–55 min", "note": "Misma estructura clásica del lunes para afianzar técnica y medir progresos. El registro de hoy se guarda independiente.", "exercises": [{"id": "vie_peck", "name": "Peck deck (Aperturas en máquina)", "muscle": "Pecho", "tag": "Activación inicial", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 90, "videoId": "GTZ0aQ7GMZo", "videoTitle": "APERTURAS en máquina para PECTORAL [Contractora de PECHO]", "channel": "Javi NewBody", "videoLen": "0:27", "cue": "Lleva los codos hacia adentro como si abrazaras un árbol, sin encoger los hombros.", "steps": ["Ajusta el asiento para que los agarres y tus codos queden alineados con la altura media del pecho.", "Apoya bien la espalda y saca ligeramente el pecho manteniendo los hombros abajo y atrás.", "Cierra los brazos al frente de forma controlada hasta juntar las manos y aprieta el pectoral 1 segundo.", "Regresa despacio sintiendo un estiramiento cómodo, sin dejar que los brazos se vayan demasiado atrás."], "safety": "Evita adelantar los hombros al cerrar; el movimiento debe sentirse en el pecho, no en la parte frontal del hombro."}, {"id": "vie_banca", "name": "Press de banca", "muscle": "Pecho", "tag": "Básico principal", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 120, "videoId": "TAH8RxOS0VI", "videoTitle": "Cómo hacer PRESS DE BANCA perfecto", "channel": "BlueGym Animation", "videoLen": "3:10", "cue": "Baja la barra con control en diagonal suave hacia la parte media-baja del pecho (codos a ~45°).", "steps": ["Acuéstate con los ojos justo debajo de la barra, pies firmes en el suelo y espalda alta apoyada.", "Toma la barra un poco más ancho que tus hombros y desmóntala con los brazos firmes.", "Baja en 2–3 segundos manteniendo los codos ligeramente metidos (forma de flecha, no en T abierta).", "Toca suavemente el pecho sin rebotar y empuja arriba hasta extender sin golpear los codos."], "safety": "Intenta igualar el peso del lunes con técnica aún más limpia y controlada."}, {"id": "vie_jalon", "name": "Jalón al pecho en polea", "muscle": "Espalda", "tag": "Tirón vertical", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 90, "videoId": "TcYwpzaRS1I", "videoTitle": "Cómo hacer Jalón de Pecho PERFECTO", "channel": "BlueGym Animation", "videoLen": "0:50", "cue": "Piensa en bajar los codos hacia las costillas, no en jalar solo con las manos.", "steps": ["Ajusta el rodillo sobre los muslos para quedar bien anclado al asiento.", "Toma la barra ligeramente más abierta que el ancho de hombros y siéntate erguido con una leve inclinación atrás.", "Inicia bajando los hombros (lejos de las orejas) y lleva la barra hacia la parte superior del pecho.", "Acompaña la subida de forma controlada hasta estirar bien los brazos arriba."], "safety": "Evita balancear la espalda hacia atrás para mover más peso; si necesitas impulso, baja una placa."}, {"id": "vie_remot", "name": "Remo en T", "muscle": "Espalda", "tag": "Tirón horizontal", "sets": 3, "reps": "8–12", "rir": "3", "rest": "1–2 min", "defaultRestSec": 105, "videoId": "KgEZTNLBMMQ", "videoTitle": "Tutorial Remo Inclinado En Barra T / Rutina Espalda", "channel": "DrVíctorLópez", "videoLen": "1:11", "cue": "Espalda recta y firme; lleva los codos atrás juntando suavemente las escápulas.", "steps": ["Si el gimnasio tiene remo en T con apoyo de pecho, úsalo para proteger mejor la espalda baja.", "Mantén la columna neutra, el abdomen firme y los pies bien plantados.", "Tira del agarre hacia el torso llevando los codos atrás y sostén medio segundo la contracción.", "Extiende los brazos de regreso de manera controlada sin encorvar la zona lumbar."], "safety": "Si sientes la espalda baja algo cansada del jueves, prioriza la máquina con soporte de pecho o baja un poco la carga."}]}]};
+    const STORAGE_KEY = "rutina_gym_papa_v1";
+    const THEME_KEY = "rutina_gym_papa_theme";
+
+    let state = loadState();
+    let activeTab = getDefaultDayId();
+    let histMode = "fecha";      // "fecha" | "ejercicio"
+    let histDayFilter = "todos"; // "todos" | day.id
+    let histSelectedEx = getUniqueExerciseGroups()[0].items[0];
+    let toastTimer = null;
+
+    function defaultState() {
+      return { sets: {}, prev: {}, prevReps: {}, history: [], autoTimer: true, presetSec: 90 };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          sets: parsed.sets && typeof parsed.sets === "object" ? parsed.sets : {},
+          prev: parsed.prev && typeof parsed.prev === "object" ? parsed.prev : {},
+          prevReps: parsed.prevReps && typeof parsed.prevReps === "object" ? parsed.prevReps : {},
+          history: Array.isArray(parsed.history) ? parsed.history : [],
+          autoTimer: typeof parsed.autoTimer === "boolean" ? parsed.autoTimer : true,
+          presetSec: Number(parsed.presetSec) || 90
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getDefaultDayId() {
+      const map = { 1: "lunes", 2: "martes", 3: "miercoles", 4: "jueves", 5: "viernes" };
+      const today = new Date().getDay();
+      return map[today] || "lunes";
+    }
+
+    function getUniqueExerciseGroups() {
+      const seen = new Set();
+      const groups = [];
+      ROUTINE.days.forEach(d => {
+        if (d.id === "viernes") return; // mismos ejercicios que lunes
+        const label = d.id === "lunes" ? "Pecho y Espalda (Lun / Vie)" : `${d.focus} (${d.short})`;
+        const items = [];
+        d.exercises.forEach(ex => {
+          if (!seen.has(ex.name)) {
+            seen.add(ex.name);
+            items.push(ex.name);
+          }
+        });
+        if (items.length) groups.push({ label, items });
+      });
+      return groups;
+    }
+
+    function parseNum(val) {
+      if (val === null || val === undefined) return null;
+      const cleaned = String(val).replace(",", ".").match(/-?\d+(\.\d+)?/);
+      if (!cleaned) return null;
+      const n = parseFloat(cleaned[0]);
+      return Number.isFinite(n) && n >= 0 ? n : null;
+    }
+
+    function fmtNum(n) {
+      if (n === null || n === undefined) return "—";
+      return Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, "");
+    }
+
+    function fmtVolume(n) {
+      if (!n || n <= 0) return "";
+      return `${Math.round(n).toLocaleString("es-CO")} kg`;
+    }
+
+    function fmtDateLong(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString("es-CO", {
+          weekday: "short", day: "numeric", month: "short", year: "numeric"
+        });
+      } catch (e) {
+        return iso;
+      }
+    }
+
+    function fmtDateShort(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString("es-CO", { day: "numeric", month: "short" });
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg, actionLabel, onAction) {
+      const el = document.getElementById("toast");
+      const txt = document.getElementById("toastMsg");
+      const btn = document.getElementById("toastAction");
+      txt.textContent = msg;
+      if (actionLabel && typeof onAction === "function") {
+        btn.textContent = actionLabel;
+        btn.style.display = "inline-block";
+        btn.onclick = () => {
+          el.classList.remove("show");
+          onAction();
+        };
+      } else {
+        btn.style.display = "none";
+        btn.onclick = null;
+      }
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 4200);
+    }
+
+    function getSetRecord(exId, idx) {
+      const k = `${exId}_${idx}`;
+      return state.sets[k] || { weight: "", reps: "", done: false };
+    }
+
+    function setSetRecord(exId, idx, patch) {
+      const k = `${exId}_${idx}`;
+      state.sets[k] = { ...getSetRecord(exId, idx), ...patch };
+      saveState();
+    }
+
+    function getDayProgress(day) {
+      let total = 0, done = 0;
+      day.exercises.forEach(ex => {
+        for (let i = 0; i < ex.sets; i++) {
+          total++;
+          if (getSetRecord(ex.id, i).done) done++;
+        }
+      });
+      return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+    }
+
+    function isExerciseDone(ex) {
+      for (let i = 0; i < ex.sets; i++) {
+        if (!getSetRecord(ex.id, i).done) return false;
+      }
+      return true;
+    }
+
+    function saveDaySession(day) {
+      const exercisesLog = [];
+      let totalSets = 0;
+      let loggedSets = 0;
+      let volume = 0;
+
+      day.exercises.forEach(ex => {
+        const setsArr = [];
+        for (let i = 0; i < ex.sets; i++) {
+          totalSets++;
+          const rec = getSetRecord(ex.id, i);
+          const w = String(rec.weight || "").trim();
+          const r = String(rec.reps || "").trim();
+          const hasData = w !== "" || r !== "" || !!rec.done;
+          if (hasData) {
+            loggedSets++;
+            const wn = parseNum(w);
+            const rn = parseNum(r);
+            if (wn !== null && rn !== null) volume += wn * rn;
+          }
+          setsArr.push({ weight: w, reps: r, done: !!rec.done });
+        }
+        if (setsArr.some(s => s.weight !== "" || s.reps !== "" || s.done)) {
+          exercisesLog.push({ id: ex.id, name: ex.name, muscle: ex.muscle, sets: setsArr });
+        }
+      });
+
+      if (loggedSets === 0) {
+        showToast("Registra al menos una serie antes de guardar.");
+        return;
+      }
+
+      const ok = confirm(
+        `¿Guardar ${day.name} en el historial (${loggedSets} de ${totalSets} series) y dejar listo el día para la próxima semana?`
+      );
+      if (!ok) return;
+
+      const entry = {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        dateISO: new Date().toISOString(),
+        dayId: day.id,
+        dayName: day.name,
+        focus: day.focus.replace(" (Repetición)", ""),
+        totalSets,
+        loggedSets,
+        volume: Math.round(volume * 10) / 10,
+        exercises: exercisesLog
+      };
+
+      state.history.unshift(entry);
+
+      // Update reference values & clear active inputs
+      day.exercises.forEach(ex => {
+        for (let i = 0; i < ex.sets; i++) {
+          const k = `${ex.id}_${i}`;
+          const rec = getSetRecord(ex.id, i);
+          const w = String(rec.weight || "").trim();
+          const r = String(rec.reps || "").trim();
+          if (w !== "") state.prev[k] = w;
+          if (r !== "") state.prevReps[k] = r;
+          state.sets[k] = { weight: "", reps: "", done: false };
+        }
+      });
+
+      saveState();
+      render();
+      showToast(`${day.name} guardado en el historial.`, "Ver", () => {
+        activeTab = "historial";
+        histMode = "fecha";
+        histDayFilter = "todos";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    function ytWatch(id) {
+      return `https://www.youtube.com/watch?v=${id}`;
+    }
+
+    function ytThumb(id) {
+      return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    }
+
+    function renderTabs() {
+      const bar = document.getElementById("tabsBar");
+      bar.innerHTML = "";
+      ROUTINE.days.forEach(day => {
+        const p = getDayProgress(day);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `tab-btn${activeTab === day.id ? " active" : ""}${p.done === p.total && p.total > 0 ? " done" : ""}`;
+        btn.innerHTML = `<span class="tab-dot"></span><span class="t-day">${day.short}</span><span class="t-sub">${day.shortSub}</span>`;
+        btn.addEventListener("click", () => {
+          activeTab = day.id;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        bar.appendChild(btn);
+      });
+
+      const hBtn = document.createElement("button");
+      hBtn.type = "button";
+      hBtn.className = `tab-btn${activeTab === "historial" ? " active" : ""}`;
+      const hCount = state.history.length;
+      hBtn.innerHTML = `<span class="t-day">Historial</span><span class="t-sub">${hCount ? `${hCount} ${hCount === 1 ? "sesión" : "sesiones"}` : "Registro"}</span>`;
+      hBtn.addEventListener("click", () => {
+        activeTab = "historial";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      bar.appendChild(hBtn);
+
+      const gBtn = document.createElement("button");
+      gBtn.type = "button";
+      gBtn.className = `tab-btn${activeTab === "guia" ? " active" : ""}`;
+      gBtn.innerHTML = `<span class="t-day">Guía</span><span class="t-sub">Resumen</span>`;
+      gBtn.addEventListener("click", () => {
+        activeTab = "guia";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      bar.appendChild(gBtn);
+    }
+
+    function renderDay(day) {
+      const app = document.getElementById("app-screen");
+      const p = getDayProgress(day);
+
+      const banner = document.createElement("section");
+      banner.className = "day-banner";
+      banner.innerHTML = `
+        <div class="day-banner-head">
+          <div>
+            <h2 class="day-title">${day.name} · <span>${day.focus}</span></h2>
+            <div class="day-meta">${day.exercises.length} ejercicios · ${p.total} series efectivas · ${day.estimated}</div>
+          </div>
+          <div class="banner-actions">
+            <button class="save-day-btn${p.done === p.total && p.total > 0 ? " ready" : ""}" id="saveDayBtn" type="button">Guardar sesión</button>
+            <button class="reset-btn" id="resetDayBtn" type="button">Limpiar</button>
+          </div>
+        </div>
+        <div class="day-note">${day.note}</div>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Progreso de la sesión</span>
+            <strong id="progText">${p.done} / ${p.total} series (${p.pct}%)</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progFill" style="width:${p.pct}%"></div>
+          </div>
+        </div>
+      `;
+      app.appendChild(banner);
+
+      banner.querySelector("#saveDayBtn").addEventListener("click", () => saveDaySession(day));
+
+      banner.querySelector("#resetDayBtn").addEventListener("click", () => {
+        if (!confirm(`¿Limpiar las casillas de ${day.name} sin guardar en el historial? (Los últimos pesos se mantienen como referencia).`)) return;
+        day.exercises.forEach(ex => {
+          for (let i = 0; i < ex.sets; i++) {
+            const k = `${ex.id}_${i}`;
+            const rec = getSetRecord(ex.id, i);
+            if (String(rec.weight || "").trim()) state.prev[k] = String(rec.weight).trim();
+            if (String(rec.reps || "").trim()) state.prevReps[k] = String(rec.reps).trim();
+            state.sets[k] = { weight: "", reps: "", done: false };
+          }
+        });
+        saveState();
+        render();
+      });
+
+      const grid = document.createElement("section");
+      grid.className = "cards-grid";
+
+      day.exercises.forEach((ex, idx) => {
+        const card = document.createElement("article");
+        card.className = `card${isExerciseDone(ex) ? " completed" : ""}`;
+        card.id = `card_${ex.id}`;
+
+        const stepsHtml = ex.steps.map(s => `<li>${s}</li>`).join("");
+
+        let rowsHtml = "";
+        for (let s = 0; s < ex.sets; s++) {
+          const rec = getSetRecord(ex.id, s);
+          const prevW = state.prev[`${ex.id}_${s}`];
+          const prevR = state.prevReps[`${ex.id}_${s}`];
+          const wPh = prevW ? `Ant: ${prevW}` : "kg";
+          const rPh = prevR ? `Ant: ${prevR}` : ex.reps;
+          rowsHtml += `
+            <div class="tracker-row${rec.done ? " is-done" : ""}" data-set="${s}">
+              <div class="set-label">S${s + 1}</div>
+              <input class="set-input inp-w" type="text" inputmode="decimal" placeholder="${escapeHtml(wPh)}" value="${escapeHtml(rec.weight)}" aria-label="Peso serie ${s + 1} en kilogramos" />
+              <input class="set-input inp-r" type="text" inputmode="numeric" placeholder="${escapeHtml(rPh)}" value="${escapeHtml(rec.reps)}" aria-label="Repeticiones serie ${s + 1}" />
+              <button class="check-btn" type="button" aria-label="Marcar serie ${s + 1} completada" aria-pressed="${rec.done}">✓</button>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="thumb-wrap" role="button" tabindex="0" aria-label="Reproducir tutorial de ${escapeHtml(ex.name)}">
+            <img src="${ytThumb(ex.videoId)}" alt="${escapeHtml(ex.name)}" loading="lazy" />
+            <div class="thumb-fallback">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/>
+              </svg>
+              <span>Sin conexión para mostrar miniatura</span>
+            </div>
+            <div class="thumb-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <span class="badge-num">#${idx + 1}</span>
+            <span class="badge-len">${ex.videoLen}</span>
+            <span class="badge-channel">${escapeHtml(ex.channel)} · ${escapeHtml(ex.videoTitle)}</span>
+          </div>
+
+          <div class="card-body">
+            <div>
+              <div class="pill-row">
+                <span class="muscle-pill">${ex.muscle}</span>
+                <span class="role-pill">${ex.tag}</span>
+              </div>
+              <h3 class="ex-name" style="margin-top:6px;">${ex.name}</h3>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-box"><span class="stat-k">Series × Reps</span><span class="stat-v">${ex.sets} × ${ex.reps}</span></div>
+              <div class="stat-box"><span class="stat-k">Esfuerzo</span><span class="stat-v">RIR ${ex.rir}</span></div>
+              <div class="stat-box"><span class="stat-k">Descanso</span><span class="stat-v">${ex.rest}</span></div>
+            </div>
+
+            <div class="cue-line"><strong>Clave:</strong> ${ex.cue}</div>
+
+            <div class="btn-row">
+              <button class="btn-primary btn-watch" type="button">▶ Ver video</button>
+              <a class="btn-outline" href="${ytWatch(ex.videoId)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+            </div>
+
+            <details class="tech-box">
+              <summary>Ver técnica paso a paso</summary>
+              <div class="tech-content">
+                <ol>${stepsHtml}</ol>
+                <div class="safety-box"><strong>Seguridad:</strong> ${ex.safety}</div>
+              </div>
+            </details>
+
+            <div class="tracker">
+              <div class="tracker-head">
+                <span>Serie</span><span>Peso (kg)</span><span>Reps</span><span>Listo</span>
+              </div>
+              ${rowsHtml}
+            </div>
+          </div>
+        `;
+
+        const img = card.querySelector("img");
+        const thumbWrap = card.querySelector(".thumb-wrap");
+        img.addEventListener("error", () => thumbWrap.classList.add("offline"));
+
+        const openAction = () => openVideoModal(ex);
+        thumbWrap.addEventListener("click", openAction);
+        thumbWrap.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openAction(); }
+        });
+        card.querySelector(".btn-watch").addEventListener("click", openAction);
+
+        card.querySelectorAll(".tracker-row").forEach(row => {
+          const sIdx = Number(row.dataset.set);
+          const wInp = row.querySelector(".inp-w");
+          const rInp = row.querySelector(".inp-r");
+          const chk = row.querySelector(".check-btn");
+
+          wInp.addEventListener("input", () => setSetRecord(ex.id, sIdx, { weight: wInp.value }));
+          rInp.addEventListener("input", () => setSetRecord(ex.id, sIdx, { reps: rInp.value }));
+          chk.addEventListener("click", () => {
+            const cur = getSetRecord(ex.id, sIdx);
+            const nextDone = !cur.done;
+            setSetRecord(ex.id, sIdx, { done: nextDone });
+            row.classList.toggle("is-done", nextDone);
+            chk.setAttribute("aria-pressed", String(nextDone));
+            card.classList.toggle("completed", isExerciseDone(ex));
+            updateProgressUI(day);
+            renderTabs();
+            if (nextDone && state.autoTimer) {
+              startTimer(state.presetSec || ex.defaultRestSec || 90);
+            }
+          });
+        });
+
+        grid.appendChild(card);
+      });
+
+      app.appendChild(grid);
+    }
+
+    function updateProgressUI(day) {
+      const p = getDayProgress(day);
+      const t = document.getElementById("progText");
+      const f = document.getElementById("progFill");
+      const sBtn = document.getElementById("saveDayBtn");
+      if (t) t.textContent = `${p.done} / ${p.total} series (${p.pct}%)`;
+      if (f) f.style.width = `${p.pct}%`;
+      if (sBtn) sBtn.classList.toggle("ready", p.done === p.total && p.total > 0);
+    }
+
+    /* History Section */
+    function formatSetChip(s, idx) {
+      const hasW = s.weight !== "";
+      const hasR = s.reps !== "";
+      if (hasW && hasR) return `<span class="set-chip">S${idx + 1}: <strong>${escapeHtml(s.weight)} kg</strong> × ${escapeHtml(s.reps)}</span>`;
+      if (hasW) return `<span class="set-chip">S${idx + 1}: <strong>${escapeHtml(s.weight)} kg</strong></span>`;
+      if (hasR) return `<span class="set-chip">S${idx + 1}: ${escapeHtml(s.reps)} reps</span>`;
+      if (s.done) return `<span class="set-chip">S${idx + 1}: ✓</span>`;
+      return "";
+    }
+
+    function buildProgressSVG(points) {
+      // points: [{ label, value }] in chronological order (oldest -> newest)
+      const W = 560, H = 165;
+      const padL = 42, padR = 18, padT = 18, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const vals = points.map(p => p.value);
+      let minV = Math.min(...vals);
+      let maxV = Math.max(...vals);
+      if (minV === maxV) {
+        minV = Math.max(0, minV - 2.5);
+        maxV = maxV + 2.5;
+      } else {
+        const margin = (maxV - minV) * 0.16;
+        minV = Math.max(0, minV - margin);
+        maxV = maxV + margin;
+      }
+
+      const xFor = i => padL + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW);
+      const yFor = v => padT + plotH - ((v - minV) / (maxV - minV)) * plotH;
+
+      const coords = points.map((p, i) => ({ x: xFor(i), y: yFor(p.value), ...p }));
+      const lineD = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+      const areaD = `${lineD} L${coords[coords.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L${coords[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+      const yTicks = [maxV, (maxV + minV) / 2, minV].map(v => {
+        const y = yFor(v).toFixed(1);
+        return `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 4" stroke-width="1" />
+          <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="var(--text-soft)" font-size="10.5" font-weight="700">${fmtNum(v)}</text>
+        `;
+      }).join("");
+
+      const maxLabels = 6;
+      const step = Math.max(1, Math.ceil(coords.length / maxLabels));
+      const dotsAndLabels = coords.map((c, i) => {
+        const showLabel = i === 0 || i === coords.length - 1 || i % step === 0;
+        const showVal = coords.length <= 8 || i === 0 || i === coords.length - 1;
+        return `
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--bg-input)" stroke-width="2" />
+          ${showVal ? `<text x="${c.x.toFixed(1)}" y="${(c.y - 9).toFixed(1)}" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="800">${fmtNum(c.value)}</text>` : ""}
+          ${showLabel ? `<text x="${c.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="var(--text-soft)" font-size="10" font-weight="600">${escapeHtml(c.label)}</text>` : ""}
+        `;
+      }).join("");
+
+      return `
+        <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del peso máximo">
+          <defs>
+            <linearGradient id="progGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          ${yTicks}
+          <path d="${areaD}" fill="url(#progGrad)" />
+          <path d="${lineD}" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          ${dotsAndLabels}
+        </svg>
+      `;
+    }
+
+    function renderHistory() {
+      const app = document.getElementById("app-screen");
+      const wrap = document.createElement("section");
+      wrap.className = "hist-wrap";
+
+      const totalSessions = state.history.length;
+      const totalLoggedSets = state.history.reduce((acc, h) => acc + (h.loggedSets || 0), 0);
+      const lastDate = totalSessions ? fmtDateShort(state.history[0].dateISO) : "—";
+
+      const header = document.createElement("div");
+      header.className = "hist-header-card";
+      header.innerHTML = `
+        <div class="hist-top-row">
+          <div>
+            <h2 class="day-title">Historial de <span>progreso</span></h2>
+            <div class="day-meta">Sesiones guardadas en este navegador</div>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Vista del historial">
+            <button class="seg-btn${histMode === "fecha" ? " active" : ""}" data-mode="fecha" type="button">Por fecha</button>
+            <button class="seg-btn${histMode === "ejercicio" ? " active" : ""}" data-mode="ejercicio" type="button">Por ejercicio</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box"><span class="stat-k">Sesiones</span><span class="stat-v">${totalSessions}</span></div>
+          <div class="stat-box"><span class="stat-k">Series</span><span class="stat-v">${totalLoggedSets}</span></div>
+          <div class="stat-box"><span class="stat-k">Última vez</span><span class="stat-v">${escapeHtml(lastDate)}</span></div>
+        </div>
+      `;
+      header.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          histMode = btn.dataset.mode;
+          renderHistoryView(wrap);
+          header.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === histMode));
+        });
+      });
+      wrap.appendChild(header);
+
+      const contentSlot = document.createElement("div");
+      contentSlot.id = "histContentSlot";
+      contentSlot.style.display = "flex";
+      contentSlot.style.flexDirection = "column";
+      contentSlot.style.gap = "12px";
+      wrap.appendChild(contentSlot);
+
+      app.appendChild(wrap);
+      renderHistoryView(wrap);
+    }
+
+    function renderHistoryView(wrap) {
+      const slot = wrap.querySelector("#histContentSlot");
+      slot.innerHTML = "";
+
+      if (state.history.length === 0) {
+        slot.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-title">Aún no hay sesiones guardadas</div>
+            <p>Al terminar un entrenamiento, toca <strong>Guardar sesión</strong> en la parte superior del día para registrar la fecha, los pesos y las repeticiones aquí.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (histMode === "fecha") {
+        const filters = [{ id: "todos", label: "Todos" }].concat(
+          ROUTINE.days.map(d => ({ id: d.id, label: d.short }))
+        );
+        const pillBar = document.createElement("div");
+        pillBar.className = "filter-pills";
+        filters.forEach(f => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = `f-pill${histDayFilter === f.id ? " active" : ""}`;
+          b.textContent = f.label;
+          b.addEventListener("click", () => {
+            histDayFilter = f.id;
+            renderHistoryView(wrap);
+          });
+          pillBar.appendChild(b);
+        });
+        slot.appendChild(pillBar);
+
+        const filtered = histDayFilter === "todos"
+          ? state.history
+          : state.history.filter(h => h.dayId === histDayFilter);
+
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.innerHTML = `<p>No hay sesiones guardadas para este día todavía.</p>`;
+          slot.appendChild(empty);
+          return;
+        }
+
+        const list = document.createElement("div");
+        list.className = "hist-list";
+
+        filtered.forEach((entry, idx) => {
+          const det = document.createElement("details");
+          det.className = "hist-card";
+          if (idx === 0) det.open = true;
+
+          const volText = fmtVolume(entry.volume);
+          const exRows = (entry.exercises || []).map(ex => {
+            const chips = (ex.sets || []).map((s, si) => formatSetChip(s, si)).filter(Boolean).join("");
+            return `
+              <div class="hist-ex-row">
+                <div class="hist-ex-name">${escapeHtml(ex.name)}</div>
+                <div class="hist-sets-inline">${chips}</div>
+              </div>
+            `;
+          }).join("");
+
+          det.innerHTML = `
+            <summary>
+              <div class="hs-left">
+                <div class="hs-title">${escapeHtml(entry.dayName)} · <span>${escapeHtml(entry.focus)}</span></div>
+                <div class="hs-date">${escapeHtml(fmtDateLong(entry.dateISO))}</div>
+              </div>
+              <div class="hs-right">
+                ${volText ? `<span class="hs-vol">${escapeHtml(volText)}</span>` : ""}
+                <span class="hs-badge">${entry.loggedSets}/${entry.totalSets} series</span>
+                <span class="hs-chev">▾</span>
+              </div>
+            </summary>
+            <div class="hist-body">
+              ${exRows}
+              <div class="hist-foot">
+                <button class="del-link" type="button">Eliminar sesión</button>
+              </div>
+            </div>
+          `;
+
+          det.querySelector(".del-link").addEventListener("click", () => {
+            if (!confirm(`¿Eliminar el registro del ${fmtDateLong(entry.dateISO)}?`)) return;
+            state.history = state.history.filter(h => h.id !== entry.id);
+            saveState();
+            render();
+            showToast("Sesión eliminada.");
+          });
+
+          list.appendChild(det);
+        });
+
+        slot.appendChild(list);
+      } else {
+        const groups = getUniqueExerciseGroups();
+        const box = document.createElement("div");
+        box.className = "ex-select-wrap";
+
+        const optsHtml = groups.map(g => {
+          const inner = g.items.map(name =>
+            `<option value="${escapeHtml(name)}"${name === histSelectedEx ? " selected" : ""}>${escapeHtml(name)}</option>`
+          ).join("");
+          return `<optgroup label="${escapeHtml(g.label)}">${inner}</optgroup>`;
+        }).join("");
+
+        // Gather matching entries across all saved sessions (newest first)
+        const records = [];
+        state.history.forEach(entry => {
+          const found = (entry.exercises || []).find(e => e.name === histSelectedEx);
+          if (found) {
+            const numericWeights = (found.sets || []).map(s => parseNum(s.weight)).filter(v => v !== null);
+            const maxW = numericWeights.length ? Math.max(...numericWeights) : null;
+            records.push({
+              dateISO: entry.dateISO,
+              dayName: entry.dayName,
+              sets: found.sets || [],
+              maxW
+            });
+          }
+        });
+
+        const numericChrono = records
+          .filter(r => r.maxW !== null)
+          .slice()
+          .reverse()
+          .map(r => ({ label: fmtDateShort(r.dateISO), value: r.maxW }));
+
+        let statsHtml = "";
+        let chartHtml = "";
+
+        if (numericChrono.length > 0) {
+          const best = Math.max(...numericChrono.map(p => p.value));
+          const latest = numericChrono[numericChrono.length - 1].value;
+          const first = numericChrono[0].value;
+          const diff = latest - first;
+          const diffStr = numericChrono.length === 1 ? "Base" : `${diff > 0 ? "+" : ""}${fmtNum(diff)} kg`;
+          const diffCls = numericChrono.length > 1 ? (diff > 0 ? " pos" : diff < 0 ? " neg" : "") : "";
+
+          statsHtml = `
+            <div class="stats-grid">
+              <div class="stat-box"><span class="stat-k">Mejor peso</span><span class="stat-v">${fmtNum(best)} kg</span></div>
+              <div class="stat-box"><span class="stat-k">Último peso</span><span class="stat-v">${fmtNum(latest)} kg</span></div>
+              <div class="stat-box"><span class="stat-k">Evolución</span><span class="stat-v${diffCls}">${diffStr}</span></div>
+            </div>
+          `;
+
+          chartHtml = numericChrono.length >= 2
+            ? `<div class="chart-box"><div class="chart-caption">Peso máximo por sesión (kg)</div>${buildProgressSVG(numericChrono)}</div>`
+            : `<div class="chart-box"><div class="chart-note">Guarda una sesión más de este ejercicio para ver la línea de progreso.</div></div>`;
+        }
+
+        const rowsHtml = records.length > 0
+          ? records.map(r => {
+              const chips = r.sets.map((s, si) => formatSetChip(s, si)).filter(Boolean).join("");
+              return `
+                <div class="hist-ex-row">
+                  <div>
+                    <div class="hist-ex-name" style="text-transform:capitalize;">${escapeHtml(fmtDateLong(r.dateISO))}</div>
+                    <div style="font-size:0.75rem; color:var(--text-soft);">${escapeHtml(r.dayName)}${r.maxW !== null ? ` · Máx ${fmtNum(r.maxW)} kg` : ""}</div>
+                  </div>
+                  <div class="hist-sets-inline">${chips}</div>
+                </div>
+              `;
+            }).join("")
+          : `<div class="chart-note">Todavía no hay registros guardados para este ejercicio.</div>`;
+
+        box.innerHTML = `
+          <select class="ex-select" id="exSelect" aria-label="Elegir ejercicio">${optsHtml}</select>
+          ${statsHtml}
+          ${chartHtml}
+          <div>${rowsHtml}</div>
+        `;
+
+        box.querySelector("#exSelect").addEventListener("change", e => {
+          histSelectedEx = e.target.value;
+          renderHistoryView(wrap);
+        });
+
+        slot.appendChild(box);
+      }
+    }
+
+    function renderGuide() {
+      const app = document.getElementById("app-screen");
+      const rows = ROUTINE.days.map(d => {
+        const p = getDayProgress(d);
+        const list = d.exercises.map(e => e.name.split(" (")[0]).join(" · ");
+        return `
+          <tr class="clickable" data-jump="${d.id}">
+            <td><strong>${d.name}</strong></td>
+            <td>${d.focus}</td>
+            <td style="color:var(--text-muted);">${list}</td>
+            <td><strong>${p.done}/${p.total}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      app.innerHTML = `
+        <section class="guide-grid">
+          <article class="guide-card full">
+            <h2>Resumen semanal (toca un día para abrirlo)</h2>
+            <div style="overflow-x:auto;">
+              <table class="week-table">
+                <thead>
+                  <tr><th>Día</th><th>Enfoque</th><th>Ejercicios</th><th>Series</th></tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="guide-card">
+            <h2>Calentamiento rápido (5–7 min)</h2>
+            <ol>
+              <li><strong>Activación general (3 min):</strong> caminata rápida en banda o bici suave para subir temperatura.</li>
+              <li><strong>Movilidad articular (2 min):</strong> círculos suaves de hombros, caderas y rodillas según el día.</li>
+              <li><strong>Aproximación (1–2 series):</strong> en el primer ejercicio, haz 10 reps con peso muy liviano y 6 reps con peso moderado antes de contar las 3 series efectivas.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <h2>¿Qué significa entrenar a RIR 3?</h2>
+            <p style="font-size:0.9rem; color:var(--text-muted);">
+              <strong>RIR</strong> son las <em>repeticiones en recámara</em>: cuántas repeticiones más podrías hacer con buena técnica antes de no poder mover el peso.
+            </p>
+            <div class="rir-scale">
+              <div class="rir-item"><strong>RIR 4+</strong>Muy suave</div>
+              <div class="rir-item ideal"><strong>RIR 3</strong>Zona ideal</div>
+              <div class="rir-item"><strong>RIR 1–2</strong>Muy intenso</div>
+              <div class="rir-item"><strong>RIR 0</strong>Al fallo</div>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-top:10px;">
+              Mantener <strong>RIR 3</strong> las primeras 2–4 semanas protege articulaciones y tendones mientras el cuerpo se readapta.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2>¿Cuándo subir el peso?</h2>
+            <ol>
+              <li>Elige una carga con la que puedas hacer entre <strong>8 y 10 repeticiones</strong> limpias dejando ~3 en reserva.</li>
+              <li>Con las sesiones, intenta llegar cómodamente a <strong>12 repeticiones</strong> en las 3 series con el mismo peso.</li>
+              <li>Cuando completes <strong>3 × 12 limpias</strong>, sube un poco el peso (2.5 a 5 kg en pierna/básicos, o 1–2 kg en brazo) y vuelve a empezar en 8–10 reps.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <h2>Cuidados prácticos y respaldo</h2>
+            <ul>
+              <li><strong>Miércoles (18 series):</strong> descansa 1:00 a 1:30 min para terminar dentro de la hora. En extensión tras nuca ve suave (RIR 3–4) para cuidar codos.</li>
+              <li><strong>Jueves (espalda baja):</strong> en el peso muerto rumano baja solo hasta donde la espalda siga neutra.</li>
+              <li><strong>Guardar historial:</strong> al acabar cada día, toca <strong>Guardar sesión</strong>. Los pesos anteriores quedan como pista gris (<em>Ant:</em>) para la próxima vez.</li>
+            </ul>
+            <div class="btn-row" style="margin-top:14px;">
+              <button class="btn-outline" id="exportBtn" type="button">Exportar respaldo</button>
+              <button class="btn-outline" id="importBtn" type="button">Importar respaldo</button>
+              <input id="importFile" type="file" accept="application/json,.json" style="display:none;" />
+              <button class="reset-btn" id="wipeBtn" type="button" style="padding:9px 12px;">Borrar todo</button>
+            </div>
+          </article>
+        </section>
+      `;
+
+      app.querySelectorAll("tr[data-jump]").forEach(tr => {
+        tr.addEventListener("click", () => {
+          activeTab = tr.dataset.jump;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      app.querySelector("#exportBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "progreso_rutina_gym.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Respaldo descargado (incluye historial).");
+      });
+
+      const importFile = app.querySelector("#importFile");
+      app.querySelector("#importBtn").addEventListener("click", () => importFile.click());
+      importFile.addEventListener("change", () => {
+        const file = importFile.files && importFile.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ""));
+            if (!parsed || typeof parsed !== "object" || (!parsed.sets && !parsed.history)) {
+              throw new Error("Formato inválido");
+            }
+            if (!confirm("¿Cargar este respaldo? Reemplazará el registro y el historial actual en este navegador.")) return;
+            state = {
+              sets: parsed.sets && typeof parsed.sets === "object" ? parsed.sets : {},
+              prev: parsed.prev && typeof parsed.prev === "object" ? parsed.prev : {},
+              prevReps: parsed.prevReps && typeof parsed.prevReps === "object" ? parsed.prevReps : {},
+              history: Array.isArray(parsed.history) ? parsed.history : [],
+              autoTimer: typeof parsed.autoTimer === "boolean" ? parsed.autoTimer : true,
+              presetSec: Number(parsed.presetSec) || 90
+            };
+            saveState();
+            render();
+            showToast("Respaldo importado correctamente.");
+          } catch (err) {
+            showToast("El archivo no es un respaldo válido.");
+          }
+        };
+        reader.readAsText(file);
+        importFile.value = "";
+      });
+
+      app.querySelector("#wipeBtn").addEventListener("click", () => {
+        if (!confirm("¿Seguro que quieres borrar todos los pesos, series e historial guardado?")) return;
+        state = defaultState();
+        saveState();
+        render();
+        showToast("Datos borrados.");
+      });
+    }
+
+    function buildPrintSheet() {
+      const el = document.getElementById("print-sheet");
+      el.innerHTML = ROUTINE.days.map(d => {
+        const trs = d.exercises.map((ex, i) => `
+          <tr>
+            <td><strong>${i + 1}. ${ex.name}</strong><br><span style="color:#475569">${ex.muscle} · ${ex.tag}</span></td>
+            <td><strong>${ex.sets} × ${ex.reps}</strong><br>RIR ${ex.rir}<br>Desc: ${ex.rest}</td>
+            <td>${ex.cue}<br><span style="color:#065f46"><strong>Ojo:</strong> ${ex.safety}</span><br><span class="p-url">Video: ${ytWatch(ex.videoId)}</span></td>
+            <td style="white-space:nowrap; font-size:0.74rem;">
+              S1: ____kg × ___<br>
+              S2: ____kg × ___<br>
+              S3: ____kg × ___
+            </td>
+          </tr>
+        `).join("");
+        return `
+          <div class="p-day">
+            <h2>${d.name} — ${d.focus} (${d.estimated})</h2>
+            <table class="p-table">
+              <thead><tr><th style="width:26%">Ejercicio</th><th style="width:14%">Dosis</th><th style="width:42%">Clave técnica y video</th><th style="width:18%">Registro</th></tr></thead>
+              <tbody>${trs}</tbody>
+            </table>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      renderTabs();
+      const app = document.getElementById("app-screen");
+      app.innerHTML = "";
+      if (activeTab === "guia") {
+        renderGuide();
+      } else if (activeTab === "historial") {
+        renderHistory();
+      } else {
+        const day = ROUTINE.days.find(d => d.id === activeTab) || ROUTINE.days[0];
+        renderDay(day);
+      }
+    }
+
+    /* Video Modal */
+    const modal = document.getElementById("videoModal");
+    const modalVideo = document.getElementById("modalVideo");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalExtLink = document.getElementById("modalExtLink");
+
+    function openVideoModal(ex) {
+      modalTitle.textContent = `${ex.name} · ${ex.channel}`;
+      modalExtLink.href = ytWatch(ex.videoId);
+      modalVideo.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ex.videoId}?rel=0&playsinline=1&autoplay=1" title="${escapeHtml(ex.name)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      modal.classList.add("open");
+    }
+
+    function closeVideoModal() {
+      modal.classList.remove("open");
+      modalVideo.innerHTML = "";
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeVideoModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeVideoModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeVideoModal(); });
+
+    /* Rest Timer */
+    let timerTotal = state.presetSec || 90;
+    let timerLeft = timerTotal;
+    let timerInt = null;
+
+    const digitsEl = document.getElementById("timerDigits");
+    const statusEl = document.getElementById("timerStatus");
+    const barEl = document.getElementById("timerBar");
+    const dockEl = document.getElementById("timerDock");
+    const toggleBtn = document.getElementById("timerToggle");
+    const autoBtn = document.getElementById("autoTimerBtn");
+
+    function fmt(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      digitsEl.textContent = fmt(timerLeft);
+      const pct = timerTotal > 0 ? ((timerTotal - timerLeft) / timerTotal) * 100 : 0;
+      barEl.style.width = `${pct}%`;
+      toggleBtn.textContent = timerInt ? "Pausar" : "Iniciar";
+      autoBtn.classList.toggle("auto-on", !!state.autoTimer);
+      autoBtn.textContent = state.autoTimer ? "Auto: ON" : "Auto: OFF";
+      document.querySelectorAll(".preset-btn").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.sec) === timerTotal);
+      });
+    }
+
+    function beepDone() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [0, 0.22, 0.44].forEach(offset => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = 880;
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + 0.19);
+        });
+      } catch (e) {}
+    }
+
+    function startTimer(sec) {
+      if (typeof sec === "number") {
+        timerTotal = sec;
+        timerLeft = sec;
+      } else if (timerLeft <= 0) {
+        timerLeft = timerTotal;
+      }
+      dockEl.classList.remove("finished");
+      statusEl.textContent = "Descansando...";
+      clearInterval(timerInt);
+      timerInt = setInterval(() => {
+        timerLeft--;
+        if (timerLeft <= 0) {
+          timerLeft = 0;
+          clearInterval(timerInt);
+          timerInt = null;
+          dockEl.classList.add("finished");
+          statusEl.textContent = "¡Siguiente serie!";
+          beepDone();
+        }
+        updateTimerUI();
+      }, 1000);
+      updateTimerUI();
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sec = Number(btn.dataset.sec);
+        state.presetSec = sec;
+        saveState();
+        startTimer(sec);
+      });
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      if (timerInt) {
+        clearInterval(timerInt);
+        timerInt = null;
+        statusEl.textContent = "Pausado";
+        updateTimerUI();
+      } else {
+        startTimer();
+      }
+    });
+
+    document.getElementById("timerReset").addEventListener("click", () => {
+      clearInterval(timerInt);
+      timerInt = null;
+      timerLeft = timerTotal;
+      dockEl.classList.remove("finished");
+      statusEl.textContent = "Descanso";
+      updateTimerUI();
+    });
+
+    autoBtn.addEventListener("click", () => {
+      state.autoTimer = !state.autoTimer;
+      saveState();
+      updateTimerUI();
+    });
+
+    /* Theme Toggle */
+    const themeBtn = document.getElementById("themeBtn");
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "dark" ? "Tema claro" : "Tema oscuro";
+      try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+    }
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme);
+    } catch (e) {}
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    /* Print */
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    /* Init */
+    buildPrintSheet();
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>
